@@ -30,7 +30,7 @@
   **CRAN の pretest 結果が OK だった**．`[CRAN-pretest-publish]` メールで
   flavor r-devel-linux-x86_64-debian-gcc・r-devel-windows-x86_64 とも
   `Check: *, Result: OK`．**CRAN へ向けて処理中** (自動 publish 待ち)．
-  次に来るのは受理完了 (publish) の通知，またはまれに追加指摘のメール．
+  受理の通知の確認は「次にやること」の C1．
 
 - 2026-08-28 (このセッション，MATUTOSI_DP)
   **textrar 0.9.0 を CRAN へ提出した (ユーザが `devtools::submit_cran()` を実行し，
@@ -78,23 +78,18 @@
 - **旧鍵は失効・再発行済み**．ミラーに残るため，取り消しではなく再発行が対処．
 - 併せて `ssl_verifypeer = FALSE` (証明書検証の無効化) も削除した．
 
-### 次にやること
+### 未了・次にやること
 
-- **【完了 2026-08-28】testthat の導入**．実 API のテストを手元で回すときは
-  `TEXTRA_TEST_LIVE` を立てる (`$env:TEXTRA_TEST_LIVE = '1'`)．無いと skip される．
-- **【完了 2026-08-28】R3: API の失敗を `stop()` にした**．
-  **エラーでも HTTP は 200 で返り，`resultset$code` に番号が入る** (実測)．
-  `stop_for_status()` だけでは足りないので，`check_api_code()` で `error`・
-  `resultset$code`・HTTP の3つを見ている．コード 510 は `message` が空なので，
-  エラー文には必ず番号を出すこと．
-- **【完了 2026-08-28】R2: `` `$`(_, "x") `` を普通の `$` に戻した**．
-  `Depends` は R (>= 3.6) (httr の下限)．
-- **【完了 2026-08-28】R5: b の形 (非推奨の経過を置く)**．
-  `post_request()`・`extract_result()`・`base_url()` は警告を出す包みになり，
-  実装は `api_post()`・`api_extract()`・`api_base_url()` へ移した．
-  **次の版 (0.10.0 か 1.0.0) で `@export` ごと削除する**．CRAN 上の逆依存はゼロ．
-- **【完了 2026-08-28】CRAN 0.9.0 の提出**．ユーザが `devtools::submit_cran()` を
-  実行し，ウェブフォームでの確認まで完了した．**CRAN 側の審査結果 (受理/指摘) 待ち**．
-  - 0.9.0 は**後方互換ではない** (失敗が NULL からエラーへ)．NEWS に Breaking と明記済み．
-- **【完了 2026-08-28】`develop` を `main` へ fast-forward merge・push 済み**．
-  main・develop とも `8ebfe14`．CRAN 版 (0.8.0) との差は今回の 0.9.0 提出で解消予定．
+**するべきことはこの一覧だけに書く** (ほかの節には番号で指す)．終わったら行を消し，経緯は [history](notes/history.md) へ．
+2026-12-22 にまとめる前の記述は history の「2026-12-22 (まとめる前の「次にやること」)」に原文がある．
+
+#### C. 相手待ち・別の機会
+
+1. **CRAN 0.9.0 の受理の通知を確認する** (2026-08-29 に pretest は OK．状態未確認)．
+2. **次の版 (0.10.0 か 1.0.0) で，非推奨の `post_request()`・`extract_result()`・`base_url()` を `@export` ごと削除する** (CRAN 上の逆依存はゼロ)．
+
+### 開発の決まり
+
+- 実 API のテストを手元で回すときは `TEXTRA_TEST_LIVE` を立てる (`$env:TEXTRA_TEST_LIVE = '1'`)．無いと skip される．
+- API はエラーでも HTTP 200 で返り，`resultset$code` に番号が入る (実測)．`check_api_code()` で `error`・`resultset$code`・HTTP の3つを見る．コード 510 は `message` が空なので，エラー文には必ず番号を出す．
+- 0.9.0 は後方互換ではない (失敗が NULL からエラーへ．NEWS に Breaking と明記済み)．
