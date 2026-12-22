@@ -2,6 +2,8 @@
 
 ## textrar 0.9.0
 
+CRAN release: 2026-08-28
+
 - Fixed `.Rbuildignore` so that the `tools/` directory is no longer
   shipped in the source package.
 - Enabled TLS certificate verification:
